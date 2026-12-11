@@ -54,7 +54,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-[#F5F3EE]/20 px-4 py-4 text-center font-mono text-[11px] uppercase tracking-wider text-[#F5F3EE]/60">
-        © 2026 CLOUDSPOT PERÚ — TODOS LOS DERECHOS RESERVADOS
+        © 2026 CLOUDSPOT CUSCO — TODOS LOS DERECHOS RESERVADOS
       </div>
     </footer>
   );
