@@ -22,9 +22,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CLOUDSPOT — Súbete a la nube | Vapes & Pods 18+",
+  title: "Cloudspot",
   description:
-    "Tienda brutalista de vapes, pods recargables y cartuchos Life Pod Eco II en Perú. Envíos rápidos. Solo mayores de 18 años. @_cloudspot",
+    "Tienda de vapes, pods recargables y cartuchos Life Pod Eco II en Cusco. Solo mayores de 18 años. @_cloudspot",
 };
 
 export default function RootLayout({
