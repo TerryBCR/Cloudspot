@@ -5,15 +5,13 @@ export function Footer() {
     <footer className="bg-[#0A0A0A] text-[#F5F3EE]">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
-          <div className="inline-block border-2 border-[#F5F3EE] bg-[#F5F3EE] px-4 py-2.5">
-            <Image
-              src="/images/cloudspot-logo.png"
-              alt="Cloudspot"
-              width={260}
-              height={96}
-              className="h-20 w-auto object-contain sm:h-24"
-            />
-          </div>
+          <Image
+            src="/images/cloudspot-logo.png"
+            alt="Cloudspot"
+            width={260}
+            height={96}
+            className="h-20 w-auto object-contain invert sm:h-24"
+          />
           <p className="mt-3 font-mono text-xs uppercase tracking-wider text-[#F5F3EE]/80">
             SÚBETE A LA NUBE. • @_CLOUDSPOT • SOLO CUSCO
           </p>
@@ -34,7 +32,7 @@ export function Footer() {
               CATÁLOGO
             </a>
             <a href="#specs" className="hover:underline">
-              ANATOMÍA ECO II
+              DETALLES ECO II
             </a>
             <a href="#faq" className="hover:underline">
               PREGUNTAS FRECUENTES
