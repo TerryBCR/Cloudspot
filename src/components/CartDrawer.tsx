@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Minus, Plus, Trash2, X, CheckCircle2, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import type { Product, ProductVariant } from "@/data/products";
+import { getSupabaseClient } from "@/lib/supabase";
 
 export interface CartItem {
   key: string;
@@ -104,6 +105,18 @@ export function CartDrawer({
       localStorage.setItem("cloudspot_local_orders", JSON.stringify([newOrder, ...existing]));
     } catch {
       // ignore storage errors
+    }
+
+    const supabase = getSupabaseClient();
+    if (supabase) {
+      void supabase.from("orders").insert({
+        order_code: code,
+        customer_name: customerName.trim(),
+        delivery_point: deliveryPoint,
+        payment_method: paymentMethod,
+        items: newOrder.items,
+        total_pen: subtotal,
+      });
     }
 
     setOrderInfo({ code, waUrl });

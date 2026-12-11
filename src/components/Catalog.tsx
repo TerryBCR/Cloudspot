@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Plus, Check } from "lucide-react";
 import { PRODUCTS, type Product, type ProductCategory, type ProductVariant } from "@/data/products";
+import { fetchCatalog } from "@/lib/catalog";
 
 interface CatalogProps {
   onAddToCart: (product: Product, variant: ProductVariant) => void;
@@ -17,6 +18,7 @@ const CATEGORIES: { id: "all" | ProductCategory; label: string }[] = [
 ];
 
 export function Catalog({ onAddToCart }: CatalogProps) {
+  const [products, setProducts] = useState<Product[]>(PRODUCTS);
   const [activeCategory, setActiveCategory] = useState<"all" | ProductCategory>("all");
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>(() => {
     const initial: Record<string, string> = {};
@@ -28,10 +30,30 @@ export function Catalog({ onAddToCart }: CatalogProps) {
     return initial;
   });
 
+  useEffect(() => {
+    let mounted = true;
+    fetchCatalog().then((loaded) => {
+      if (!mounted) return;
+      setProducts(loaded);
+      setSelectedVariants((prev) => {
+        const next = { ...prev };
+        for (const p of loaded) {
+          if (!next[p.id] && p.variants[0]) {
+            next[p.id] = p.variants[0].id;
+          }
+        }
+        return next;
+      });
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
   const filteredProducts =
     activeCategory === "all"
-      ? PRODUCTS
-      : PRODUCTS.filter((p) => p.category === activeCategory);
+      ? products
+      : products.filter((p) => p.category === activeCategory);
 
   return (
     <section id="catalogo" className="border-b-2 border-[#0A0A0A] bg-[#F5F3EE] py-16 sm:py-20">
