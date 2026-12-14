@@ -13,7 +13,7 @@ export function Footer() {
             className="h-20 w-auto object-contain invert sm:h-24"
           />
           <p className="mt-3 font-mono text-xs uppercase tracking-wider text-[#F5F3EE]/80">
-            SÚBETE A LA NUBE. • @_CLOUDSPOT • SOLO CUSCO
+            SÚBETE A LA NUBE. • @_CLOUDSPOT
           </p>
           <a
             href="https://wa.me/51965317418"

@@ -108,10 +108,10 @@ export function Reviews() {
         <div className="mb-10 flex flex-col gap-5 border-b-2 border-[#0A0A0A] pb-6 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="font-display text-4xl uppercase leading-none tracking-tight sm:text-5xl">
-              RESEÑAS EN CUSCO
+              RESEÑAS
             </h2>
             <p className="mt-2 font-mono text-xs uppercase tracking-wider text-[#4A4843]">
-              ENTREGAS REALES EN REAL PLAZA Y COORDINACIÓN DIRECTA
+              OPINIONES DE CLIENTES VERIFICADOS
             </p>
           </div>
 
