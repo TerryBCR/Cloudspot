@@ -34,11 +34,11 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
           <a href="#catalogo" className="hover:text-[#E60067] transition-colors">
             CATÁLOGO
           </a>
-          <a href="#resenas" className="hover:text-[#E60067] transition-colors">
-            RESEÑAS
-          </a>
           <a href="#specs" className="hover:text-[#E60067] transition-colors">
             DETALLES
+          </a>
+          <a href="#resenas" className="hover:text-[#E60067] transition-colors">
+            RESEÑAS
           </a>
           <a href="#faq" className="hover:text-[#E60067] transition-colors">
             PREGUNTAS

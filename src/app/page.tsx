@@ -7,7 +7,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Catalog } from "@/components/Catalog";
 import { Reviews } from "@/components/Reviews";
-import { SpecsAndFaq } from "@/components/SpecsAndFaq";
+import { FaqSection, SpecsSection } from "@/components/SpecsAndFaq";
 import { Footer } from "@/components/Footer";
 import { CartDrawer, type CartItem } from "@/components/CartDrawer";
 import { PRODUCTS, type Product, type ProductVariant } from "@/data/products";
@@ -103,8 +103,9 @@ export default function Home() {
       <main className="flex-1">
         <Hero onQuickAddKit={handleQuickAddKit} />
         <Catalog onAddToCart={handleAddToCart} />
+        <SpecsSection />
         <Reviews />
-        <SpecsAndFaq />
+        <FaqSection />
       </main>
       <Footer />
       <CartDrawer
