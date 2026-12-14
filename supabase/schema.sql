@@ -68,6 +68,29 @@ create policy "Clientes pueden registrar pedidos"
   on public.orders for insert
   with check (true);
 
+-- 4. Tabla de reseñas
+create table if not exists public.reviews (
+  id uuid primary key default gen_random_uuid(),
+  author text not null,
+  product_name text not null,
+  delivery_place text not null,
+  rating integer not null check (rating >= 1 and rating <= 5),
+  comment text not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.reviews enable row level security;
+
+drop policy if exists "Lectura publica de resenas" on public.reviews;
+create policy "Lectura publica de resenas"
+  on public.reviews for select
+  using (true);
+
+drop policy if exists "Clientes pueden publicar resenas" on public.reviews;
+create policy "Clientes pueden publicar resenas"
+  on public.reviews for insert
+  with check (true);
+
 -- Datos iniciales (Seed)
 insert into public.products (id, slug, name, category, badge, description, price_pen, compare_at_pen, specs, sort_order)
 values

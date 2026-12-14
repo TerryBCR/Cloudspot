@@ -6,6 +6,7 @@ import { AgeGate } from "@/components/AgeGate";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Catalog } from "@/components/Catalog";
+import { Reviews } from "@/components/Reviews";
 import { SpecsAndFaq } from "@/components/SpecsAndFaq";
 import { Footer } from "@/components/Footer";
 import { CartDrawer, type CartItem } from "@/components/CartDrawer";
@@ -102,6 +103,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero onQuickAddKit={handleQuickAddKit} />
         <Catalog onAddToCart={handleAddToCart} />
+        <Reviews />
         <SpecsAndFaq />
       </main>
       <Footer />

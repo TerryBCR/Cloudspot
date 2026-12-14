@@ -31,6 +31,9 @@ export function Footer() {
             <a href="#catalogo" className="hover:underline">
               CATÁLOGO
             </a>
+            <a href="#resenas" className="hover:underline">
+              RESEÑAS
+            </a>
             <a href="#specs" className="hover:underline">
               DETALLES ECO II
             </a>
