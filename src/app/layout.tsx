@@ -21,10 +21,28 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "700"],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://cloudspottt.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Cloudspot",
   description:
-    "Tienda de vapes, pods recargables y cartuchos Life Pod Eco II en Cusco. Solo mayores de 18 años. @_cloudspot",
+    "Súbete a la nube — Vapes recargables, Kit Life Pod Eco II y cartuchos 10K en Cusco. Entregas en Real Plaza o coordinación. Solo mayores de 18 años.",
+  openGraph: {
+    title: "Cloudspot — Súbete a la nube",
+    description:
+      "Kit Life Pod Eco II desde S/ 70 y cartuchos 10K en Cusco. Pedidos directos por WhatsApp.",
+    url: "/",
+    siteName: "Cloudspot",
+    locale: "es_PE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cloudspot — Súbete a la nube",
+    description:
+      "Kit Life Pod Eco II desde S/ 70 y cartuchos 10K en Cusco. Solo mayores de 18 años.",
+  },
 };
 
 export default function RootLayout({
