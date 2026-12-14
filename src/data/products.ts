@@ -164,38 +164,7 @@ export interface ReviewItem {
   dateLabel: string;
 }
 
-export const INITIAL_REVIEWS: ReviewItem[] = [
-  {
-    id: "rev-1",
-    author: "@mateo.q",
-    productName: "KIT LIFE POD ECO II",
-    deliveryPlace: "Real Plaza Cusco",
-    rating: 5,
-    comment:
-      "Coordiné por WhatsApp y me lo entregaron puntual en el Real Plaza. Sellado de fábrica, la pantallita del 99% está buenaza y el sabor Strawberry Ice dura bastante.",
-    dateLabel: "CUSCO",
-  },
-  {
-    id: "rev-2",
-    author: "Valeria R.",
-    productName: "KIT + 1 CARTUCHO ADICIONAL",
-    deliveryPlace: "Por coordinación",
-    rating: 5,
-    comment:
-      "Súper práctico el combo de S/ 105 porque ya te quedas con dos sabores. Pagué con Yape al recibirlo y cero problemas.",
-    dateLabel: "CUSCO",
-  },
-  {
-    id: "rev-3",
-    author: "@diego_cusco",
-    productName: "CARTUCHO LIFE POD ECO II 10K",
-    deliveryPlace: "Real Plaza Cusco",
-    rating: 5,
-    comment:
-      "Ya es mi segundo repuesto de Blue Razz Ice. Me gusta que no tengas que botar la batería cada vez, solo cambias el cartucho y listo.",
-    dateLabel: "CUSCO",
-  },
-];
+export const INITIAL_REVIEWS: ReviewItem[] = [];
 
 export const FAQ_ITEMS = [
   {
