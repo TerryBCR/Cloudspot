@@ -56,14 +56,14 @@ export function Catalog({ onAddToCart }: CatalogProps) {
       : products.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="catalogo" className="border-b-2 border-[#0A0A0A] bg-[#F5F3EE] py-16 sm:py-20">
+    <section id="catalogo" className="border-b-[3px] border-[#0A0A0A] bg-[#F5F3EE] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-10 flex flex-col gap-6 border-b-2 border-[#0A0A0A] pb-6 md:flex-row md:items-end md:justify-between">
+        <div className="mb-10 flex flex-col gap-6 border-b-[3px] border-[#0A0A0A] pb-6 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="font-display text-4xl uppercase leading-none tracking-tight sm:text-5xl">
               CATÁLOGO
             </h2>
-            <p className="mt-2 font-mono text-xs uppercase tracking-wider text-[#4A4843]">
+            <p className="mt-2 font-mono text-xs font-bold uppercase tracking-wider text-[#4A4843]">
               SELECCIONA TU SABOR O PACK • PRECIOS EN SOLES (S/)
             </p>
           </div>
@@ -76,9 +76,9 @@ export function Catalog({ onAddToCart }: CatalogProps) {
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`border-2 border-[#0A0A0A] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                  className={`border-[3px] border-[#0A0A0A] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                     isActive
-                      ? "bg-[#0A0A0A] text-white"
+                      ? "bg-[#0A0A0A] text-white shadow-[4px_4px_0px_#E60067]"
                       : "bg-white text-[#0A0A0A] hover:bg-[#E60067] hover:text-white"
                   }`}
                 >
@@ -187,14 +187,14 @@ export function Catalog({ onAddToCart }: CatalogProps) {
                 </div>
 
                 {/* Price & Add to Cart */}
-                <div className="flex items-center justify-between border-t-2 border-[#0A0A0A] bg-[#F5F3EE] p-4">
+                <div className="flex items-center justify-between border-t-[3px] border-[#0A0A0A] bg-[#0A0A0A] p-4 text-white">
                   <div>
                     {product.compareAtPen && (
-                      <div className="font-mono text-xs text-[#4A4843] line-through tabular-nums">
+                      <div className="font-mono text-xs text-white/60 line-through tabular-nums">
                         S/ {product.compareAtPen}
                       </div>
                     )}
-                    <div className="font-display text-3xl leading-none tabular-nums">
+                    <div className="font-display text-3xl leading-none tabular-nums text-white">
                       S/ {product.pricePen}
                     </div>
                   </div>
@@ -203,7 +203,7 @@ export function Catalog({ onAddToCart }: CatalogProps) {
                     type="button"
                     onClick={() => onAddToCart(product, activeVariant)}
                     disabled={activeVariant.stock <= 0}
-                    className="brutal-btn flex items-center gap-1.5 bg-[#E60067] px-4 py-2.5 font-mono text-xs font-bold uppercase text-white disabled:opacity-50 cursor-pointer"
+                    className="flex items-center gap-1.5 border-[3px] border-white bg-[#E60067] px-4 py-2.5 font-mono text-xs font-bold uppercase text-white shadow-[3px_3px_0px_#FFFFFF] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 disabled:opacity-50 cursor-pointer"
                   >
                     <Plus className="h-4 w-4" strokeWidth={2.5} />
                     <span>AÑADIR</span>

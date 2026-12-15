@@ -128,9 +128,9 @@ export function Reviews() {
   };
 
   return (
-    <section id="resenas" className="border-b-2 border-[#0A0A0A] bg-[#F5F3EE] py-16 sm:py-20">
+    <section id="resenas" className="border-b-[3px] border-[#0A0A0A] bg-[#F5F3EE] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-10 flex flex-col gap-5 border-b-2 border-[#0A0A0A] pb-6 md:flex-row md:items-end md:justify-between">
+        <div className="mb-10 flex flex-col gap-5 border-b-[3px] border-[#0A0A0A] pb-6 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="font-display text-4xl uppercase leading-none tracking-tight sm:text-5xl">
               RESEÑAS

@@ -10,7 +10,7 @@ interface HeaderProps {
 
 export function Header({ cartCount, onOpenCart }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-[#0A0A0A] bg-[#F5F3EE]">
+    <header className="sticky top-0 z-40 border-b-[3px] border-[#0A0A0A] bg-[#F5F3EE]">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6">
         <a
           href="#"
