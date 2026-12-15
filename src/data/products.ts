@@ -157,8 +157,6 @@ export const TECH_SPECS = [
 export interface ReviewItem {
   id: string;
   author: string;
-  productName: string;
-  deliveryPlace: string;
   rating: number;
   comment: string;
   dateLabel: string;

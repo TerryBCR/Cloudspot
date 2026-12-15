@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Star, Plus, X } from "lucide-react";
 import { toast } from "sonner";
-import { PRODUCTS, type ReviewItem } from "@/data/products";
+import { type ReviewItem } from "@/data/products";
 import { getSupabaseClient } from "@/lib/supabase";
 
 const REVIEWS_STORAGE_KEY = "cloudspot_reviews_v1";
@@ -51,8 +51,6 @@ export function Reviews() {
   const [remoteReviews, setRemoteReviews] = useState<ReviewItem[]>([]);
   const [showForm, setShowForm] = useState(false);
   const [author, setAuthor] = useState("");
-  const [productName, setProductName] = useState(PRODUCTS[0]?.name ?? "KIT LIFE POD ECO II");
-  const [deliveryPlace, setDeliveryPlace] = useState("Real Plaza Cusco");
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
 
@@ -62,7 +60,7 @@ export function Reviews() {
     let mounted = true;
     supabase
       .from("reviews")
-      .select("id, author, product_name, delivery_place, rating, comment")
+      .select("id, author, rating, comment")
       .order("created_at", { ascending: false })
       .then(({ data }) => {
         if (!mounted || !data) return;
@@ -70,8 +68,6 @@ export function Reviews() {
           data.map((r) => ({
             id: String(r.id),
             author: r.author,
-            productName: r.product_name,
-            deliveryPlace: r.delivery_place,
             rating: r.rating,
             comment: r.comment,
             dateLabel: "VERIFICADO",
@@ -95,8 +91,6 @@ export function Reviews() {
     const newReview: ReviewItem = {
       id: `rev-${Date.now()}`,
       author: author.trim(),
-      productName,
-      deliveryPlace,
       rating,
       comment: comment.trim(),
       dateLabel: "RECIENTE",
@@ -118,8 +112,8 @@ export function Reviews() {
     if (supabase) {
       void supabase.from("reviews").insert({
         author: newReview.author,
-        product_name: newReview.productName,
-        delivery_place: newReview.deliveryPlace,
+        product_name: "",
+        delivery_place: "",
         rating: newReview.rating,
         comment: newReview.comment,
       });
@@ -171,10 +165,10 @@ export function Reviews() {
             className="mb-10 border-2 border-[#0A0A0A] bg-white p-6 brutal-shadow"
           >
             <div className="mb-4 font-mono text-xs font-bold uppercase tracking-wider text-[#E60067]">
-              CUÉNTANOS CÓMO FUE TU ENTREGA
+              CUÉNTANOS TU EXPERIENCIA
             </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
                 <label htmlFor="review-author" className="mb-1 block font-mono text-xs font-bold uppercase">
                   TU NOMBRE O @IG
@@ -192,62 +186,29 @@ export function Reviews() {
               </div>
 
               <div>
-                <label htmlFor="review-product" className="mb-1 block font-mono text-xs font-bold uppercase">
-                  PRODUCTO
-                </label>
-                <select
-                  id="review-product"
-                  value={productName}
-                  onChange={(e) => setProductName(e.target.value)}
-                  className="w-full border-2 border-[#0A0A0A] bg-[#F5F3EE] px-3 py-2.5 font-mono text-xs font-bold uppercase focus:border-[#E60067]"
-                >
-                  {PRODUCTS.map((p) => (
-                    <option key={p.id} value={p.name}>
-                      {p.name}
-                    </option>
+                <span className="mb-1.5 block font-mono text-xs font-bold uppercase">
+                  CALIFICACIÓN
+                </span>
+                <div className="flex items-center gap-1 pt-1">
+                  {[1, 2, 3, 4, 5].map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => setRating(value)}
+                      aria-label={`Calificar con ${value} estrellas`}
+                      className="p-1 cursor-pointer"
+                    >
+                      <Star
+                        className={`h-6 w-6 ${
+                          value <= rating
+                            ? "fill-[#E60067] text-[#E60067]"
+                            : "text-[#0A0A0A]/30"
+                        }`}
+                        strokeWidth={2}
+                      />
+                    </button>
                   ))}
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="review-place" className="mb-1 block font-mono text-xs font-bold uppercase">
-                  ENTREGA
-                </label>
-                <select
-                  id="review-place"
-                  value={deliveryPlace}
-                  onChange={(e) => setDeliveryPlace(e.target.value)}
-                  className="w-full border-2 border-[#0A0A0A] bg-[#F5F3EE] px-3 py-2.5 font-mono text-xs font-bold uppercase focus:border-[#E60067]"
-                >
-                  <option value="Real Plaza Cusco">Real Plaza Cusco</option>
-                  <option value="Por coordinación">Por coordinación</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="mt-4">
-              <span className="mb-1.5 block font-mono text-xs font-bold uppercase">
-                CALIFICACIÓN
-              </span>
-              <div className="flex items-center gap-1">
-                {[1, 2, 3, 4, 5].map((value) => (
-                  <button
-                    key={value}
-                    type="button"
-                    onClick={() => setRating(value)}
-                    aria-label={`Calificar con ${value} estrellas`}
-                    className="p-1 cursor-pointer"
-                  >
-                    <Star
-                      className={`h-6 w-6 ${
-                        value <= rating
-                          ? "fill-[#E60067] text-[#E60067]"
-                          : "text-[#0A0A0A]/30"
-                      }`}
-                      strokeWidth={2}
-                    />
-                  </button>
-                ))}
+                </div>
               </div>
             </div>
 
@@ -258,7 +219,7 @@ export function Reviews() {
               <textarea
                 id="review-comment"
                 rows={3}
-                placeholder="¿Qué tal el sabor, equipo y entrega?"
+                placeholder="¿Qué te pareció la atención y tu pedido?"
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 maxLength={280}
@@ -303,23 +264,19 @@ export function Reviews() {
                       ))}
                     </div>
                     <span className="font-mono text-[11px] font-bold uppercase text-[#F5F3EE]">
-                      {rev.deliveryPlace}
+                      {rev.dateLabel}
                     </span>
                   </div>
 
                   <div className="p-5">
-                    <div className="mb-2 inline-block border border-[#0A0A0A] bg-[#F5F3EE] px-2 py-0.5 font-mono text-[10px] font-bold uppercase">
-                      {rev.productName}
-                    </div>
                     <p className="text-sm leading-relaxed text-[#0A0A0A]">
                       &ldquo;{rev.comment}&rdquo;
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between border-t-2 border-[#0A0A0A] bg-[#F5F3EE] px-5 py-3 font-mono text-xs">
-                  <span className="font-bold truncate max-w-[180px]">{rev.author}</span>
-                  <span className="text-[#4A4843] uppercase">{rev.dateLabel}</span>
+                <div className="border-t-2 border-[#0A0A0A] bg-[#F5F3EE] px-5 py-3 font-mono text-xs">
+                  <span className="font-bold truncate block">{rev.author}</span>
                 </div>
               </article>
             ))}
