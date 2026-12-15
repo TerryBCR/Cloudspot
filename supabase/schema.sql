@@ -100,10 +100,10 @@ values
     'KIT LIFE POD ECO II',
     'kits',
     'MÁS VENDIDO',
-    'Batería recargable USB-C con pantalla digital LED (99%) + 1 cartucho prellenado intercambiable de 10,000 puffs.',
+    'Batería recargable de 650 mAh (USB-C) con pantalla LED digital, flujo de aire ajustable + 1 cartucho prellenado de 18 ml (10,000 puffs).',
     70,
     null,
-    '[{"label":"PUFFS","value":"10,000"},{"label":"NICOTINA","value":"5%"},{"label":"CARGA","value":"USB-C"},{"label":"PANTALLA","value":"LED 99%"}]'::jsonb,
+    '[{"label":"BATERÍA","value":"650 mAh"},{"label":"PUFFS","value":"10,000"},{"label":"NICOTINA","value":"5% (50MG)"},{"label":"CARGA","value":"USB-C"}]'::jsonb,
     1
   ),
   (
@@ -112,10 +112,10 @@ values
     'KIT LIFE POD ECO II + 1 CARTUCHO ADICIONAL',
     'combos',
     'AHORRA S/ 10',
-    'Pack completo listo para durar semanas: equipo Life Pod Eco II con pantalla digital + 2 cartuchos de 10K puffs en total.',
+    'Pack completo: equipo Life Pod Eco II (650 mAh, pantalla LED y flujo de aire ajustable) + 2 cartuchos de 18 ml (20K puffs en total).',
     105,
     115,
-    '[{"label":"PUFFS","value":"20,000 TOTAL"},{"label":"NICOTINA","value":"5%"},{"label":"INCLUYE","value":"KIT + 1 EXTRA"},{"label":"CARGA","value":"USB-C"}]'::jsonb,
+    '[{"label":"PUFFS","value":"20,000 TOTAL"},{"label":"BATERÍA","value":"650 mAh"},{"label":"LÍQUIDO","value":"18 ML C/U"},{"label":"NICOTINA","value":"5% (50MG)"}]'::jsonb,
     2
   ),
   (
@@ -124,10 +124,10 @@ values
     'CARTUCHO LIFE POD ECO II 10K',
     'cartuchos',
     'REPUESTO',
-    'Cartucho magnético intercambiable compatible con batería Life Pod Eco II. Resistencia mesh para sabor limpio hasta el final.',
+    'Cartucho magnético intercambiable de 18 ml compatible con batería Life Pod Eco II. Tecnología Dual Mesh para sabor limpio hasta el final.',
     45,
     null,
-    '[{"label":"PUFFS","value":"10,000"},{"label":"NICOTINA","value":"5%"},{"label":"RESISTENCIA","value":"MESH 1.0Ω"},{"label":"COMPATIBLE","value":"ECO II"}]'::jsonb,
+    '[{"label":"PUFFS","value":"10,000"},{"label":"LÍQUIDO","value":"18 ML"},{"label":"RESISTENCIA","value":"DUAL MESH"},{"label":"NICOTINA","value":"5% (50MG)"}]'::jsonb,
     3
   )
 on conflict (id) do nothing;

@@ -34,13 +34,13 @@ export const PRODUCTS: Product[] = [
     category: "kits",
     badge: "MÁS VENDIDO",
     description:
-      "Batería recargable USB-C con pantalla digital LED (99%) + 1 cartucho prellenado intercambiable de 10,000 puffs.",
+      "Batería recargable de 650 mAh (USB-C) con pantalla LED digital, flujo de aire ajustable + 1 cartucho prellenado de 18 ml (10,000 puffs).",
     pricePen: 70,
     specs: [
+      { label: "BATERÍA", value: "650 mAh" },
       { label: "PUFFS", value: "10,000" },
-      { label: "NICOTINA", value: "5%" },
+      { label: "NICOTINA", value: "5% (50MG)" },
       { label: "CARGA", value: "USB-C" },
-      { label: "PANTALLA", value: "LED 99%" },
     ],
     variants: [
       {
@@ -70,14 +70,14 @@ export const PRODUCTS: Product[] = [
     category: "combos",
     badge: "AHORRA S/ 10",
     description:
-      "Pack completo listo para durar semanas: equipo Life Pod Eco II con pantalla digital + 2 cartuchos de 10K puffs en total.",
+      "Pack completo: equipo Life Pod Eco II (650 mAh, pantalla LED y flujo de aire ajustable) + 2 cartuchos de 18 ml (20K puffs en total).",
     pricePen: 105,
     compareAtPen: 115,
     specs: [
       { label: "PUFFS", value: "20,000 TOTAL" },
-      { label: "NICOTINA", value: "5%" },
-      { label: "INCLUYE", value: "KIT + 1 EXTRA" },
-      { label: "CARGA", value: "USB-C" },
+      { label: "BATERÍA", value: "650 mAh" },
+      { label: "LÍQUIDO", value: "18 ML C/U" },
+      { label: "NICOTINA", value: "5% (50MG)" },
     ],
     variants: [
       {
@@ -107,13 +107,13 @@ export const PRODUCTS: Product[] = [
     category: "cartuchos",
     badge: "REPUESTO",
     description:
-      "Cartucho magnético intercambiable compatible con batería Life Pod Eco II. Resistencia mesh para sabor limpio hasta el final.",
+      "Cartucho magnético intercambiable de 18 ml compatible con batería Life Pod Eco II. Tecnología Dual Mesh para sabor limpio hasta el final.",
     pricePen: 45,
     specs: [
       { label: "PUFFS", value: "10,000" },
-      { label: "NICOTINA", value: "5%" },
-      { label: "RESISTENCIA", value: "MESH 1.0Ω" },
-      { label: "COMPATIBLE", value: "ECO II" },
+      { label: "LÍQUIDO", value: "18 ML" },
+      { label: "RESISTENCIA", value: "DUAL MESH" },
+      { label: "NICOTINA", value: "5% (50MG)" },
     ],
     variants: [
       {
@@ -148,10 +148,10 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const TECH_SPECS = [
-  { code: "01", title: "PANTALLA DIGITAL 99%", detail: "Lectura exacta de batería restante en tiempo real." },
-  { code: "02", title: "SISTEMA ECO MODULAR", detail: "Conservas la batería y solo cambias el cartucho de 10K puffs." },
-  { code: "03", title: "CARGA RÁPIDA USB-C", detail: "Recarga completa en menos de 40 minutos." },
-  { code: "04", title: "RESISTENCIA MESH", detail: "Golpe de garganta parejo y sabor intenso en cada calada." },
+  { code: "01", title: "BATERÍA 650 mAh + USB-C", detail: "Carga rápida por puerto Tipo-C con pantalla LED digital que marca el porcentaje exacto." },
+  { code: "02", title: "CARTUCHOS 18 ML / 10K PUFFS", detail: "Conservas la batería y solo cambias el cartucho magnético con 5% (50 mg) de nicotina." },
+  { code: "03", title: "RESISTENCIA DUAL MESH", detail: "Doble malla (~0.8 Ω) para una calada pareja y sabor intenso de principio a fin." },
+  { code: "04", title: "FLUJO DE AIRE AJUSTABLE", detail: "Control inferior para regular la entrada de aire según tu estilo de calada." },
 ];
 
 export interface ReviewItem {
