@@ -66,7 +66,7 @@ export function Hero({ onQuickAddKit }: HeroProps) {
           <div className="relative w-full max-w-sm border-[3px] border-[#0A0A0A] bg-[#F5F3EE] shadow-[8px_8px_0px_#0A0A0A]">
             <div className="flex items-center justify-between border-b-[3px] border-[#0A0A0A] bg-[#0A0A0A] px-3.5 py-2.5 font-mono text-xs font-bold uppercase text-white">
               <span>LIFE POD ECO II</span>
-              <span className="bg-[#E60067] px-2 py-0.5 text-white">99% LED</span>
+              <span className="bg-[#E60067] px-2 py-0.5 text-white">650 mAh</span>
             </div>
             <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#FFFFFF] p-4">
               <Image
